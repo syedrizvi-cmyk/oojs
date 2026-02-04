@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <p>Q1. Create a hierarchy of person, employee and developers. </p>
+    <script>
+function Person(name, age) {
+    this.name = name;
+    this.age = age;
+}
+Person.prototype.introduce = function () {
+    console.log(`Hi, I am ${this.name} and I am ${this.age} years old.`);
+};
+function Employee(name, age, empId, salary) {
+    Person.call(this, name, age); // inherit properties
+    this.empId = empId;
+    this.salary = salary;
+}
+Employee.prototype = Object.create(Person.prototype);
+Employee.prototype.constructor = Employee;
+
+Employee.prototype.showEmployeeDetails = function () {
+    console.log(`Employee ID: ${this.empId}, Salary: ${this.salary}`);
+};
+function Developer(name, age, empId, salary, techStack) {
+    Employee.call(this, name, age, empId, salary);
+    this.techStack = techStack;
+}
+Developer.prototype = Object.create(Employee.prototype);
+Developer.prototype.constructor = Developer;
+Developer.prototype.showDeveloperDetails = function () {
+    console.log(`Tech Stack: ${this.techStack}`);
+};
+const dev1 = new Developer("Amaan", 22, "E102", 70000, "JavaScript");
+dev1.introduce();           
+dev1.showEmployeeDetails(); 
+dev1.showDeveloperDetails();
+
+    </script>
+</body>
+</html>

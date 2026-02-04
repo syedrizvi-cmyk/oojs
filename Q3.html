@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <p>Q3. Explain difference between Bind and Call (example).</p>
+    <br>
+    <h3>Call</h3>
+    <p>The call() method invokes (runs) a function immediately and allows you to set the value of this manually. It also accepts arguments separately, separated by commas. For example, if a function is written for one object, you can use call() to borrow that function for another object and execute it right away.</p>
+<br>
+<h3>Bind</h3>
+<p>The bind() method, on the other hand, does not execute the function immediately. Instead, it returns a new function with this permanently set to the object you provide. You can store this new function and call it later whenever needed.</p>
+<br>
+<h3>Example</h3>
+<p>If a greeting function needs to use the name from different objects, call() will execute the greeting immediately for each object, whereas bind() will create a reusable greeting function that can be executed later.</p>
+</body>
+</html>
